@@ -28,6 +28,8 @@ export default function ScrollProgress({ label }) {
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         aria-label={label}
         title={label}
+        tabIndex={progress > 0.15 ? 0 : -1}
+        aria-hidden={progress > 0.15 ? undefined : true}
       >
         <FontAwesomeIcon icon={faArrowUp} />
       </button>

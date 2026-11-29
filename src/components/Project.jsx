@@ -1,5 +1,5 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { topicIcons } from "./icons";
+import { topicIcons, faGithub } from "./icons";
 import Reveal from "./Reveal";
 
 export default function Project({ t }) {
@@ -31,6 +31,12 @@ export default function Project({ t }) {
             <div className="chips">
               {t.featured.tools.map((tool) => <span className="chip" key={tool}>{tool}</span>)}
             </div>
+            {t.featured.link && (
+              <a className="btn fp-link" href={t.featured.link} target="_blank" rel="noreferrer"
+                 aria-label={`${t.viewCode} ${t.featured.name} (${t.newTab})`}>
+                <FontAwesomeIcon icon={faGithub} /> {t.viewCode}
+              </a>
+            )}
           </div>
         </Reveal>
       )}

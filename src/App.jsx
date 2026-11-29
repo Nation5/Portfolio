@@ -26,18 +26,27 @@ export default function App() {
   useEffect(() => { save("mode", mode); }, [mode]);
   useEffect(() => { save("lang", lang); document.documentElement.lang = lang; }, [lang]);
 
+  // Lien direct (…/Portfolio/#services) : la page est rendue après le chargement,
+  // on fait donc défiler vers la section demandée une fois qu'elle existe.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (id) document.getElementById(id)?.scrollIntoView();
+  }, []);
+
   return (
     <div className={`main-container ${mode}-mode`}>
+      <a className="skip-link" href="#main">{t.skip}</a>
       <ScrollProgress label={t.toTop} />
       <Navigation
         t={t}
+        contact={contact}
         mode={mode}
         onModeChange={() => setMode(mode === "dark" ? "light" : "dark")}
         lang={lang}
         onLangChange={setLang}
       />
       {/* key={lang} : relance les animations d'entrée au changement de langue */}
-      <main key={lang}>
+      <main key={lang} id="main" tabIndex={-1}>
         <Main t={t} contact={contact} />
         <Expertise t={t} />
         <Timeline t={t} />
@@ -46,7 +55,9 @@ export default function App() {
         <Contact t={t} contact={contact} />
       </main>
       <Footer t={t} contact={contact} />
-      <WhatsAppFloat t={t} contact={contact} />
+      <aside aria-label="WhatsApp">
+        <WhatsAppFloat t={t} contact={contact} />
+      </aside>
     </div>
   );
 }

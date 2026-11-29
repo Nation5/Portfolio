@@ -10,7 +10,7 @@ $accent-dark: #1f4e79;
   --text: #e8ebef;
   --muted: #9aa4b1;
   --border: #262d36;
-  --accent: #{$accent};
+  --accent: #5b9be6; // ≥ 5,5:1 sur --bg, --surface et --surface-2
   --chip-bg: #e8ebef;
   --chip-text: #1b1f24;
   --hero-bg: url("../assets/bg-dark.png");
@@ -83,7 +83,7 @@ button { font: inherit; }
 }
 .navbar-links {
   display: flex; gap: 4px;
-  button {
+  a {
     background: none; border: 0; color: var(--text);
     font-size: 1.05rem; padding: 6px 12px; cursor: pointer; border-radius: 4px;
     &:hover { color: var(--accent); }
@@ -252,7 +252,7 @@ button { font: inherit; }
     flex-direction: column; padding: 8px 16px 16px;
     background: var(--bg); border-bottom: 1px solid var(--border);
     &.open { display: flex; }
-    button { text-align: left; }
+    a { text-align: left; }
   }
   .hero { min-height: 520px; }
   .scroll-hint { display: none; }
@@ -290,7 +290,7 @@ $ease: cubic-bezier(.22, .61, .36, 1);
 }
 .scroll-hint {
   position: absolute; left: 50%; bottom: 28px; z-index: 1;
-  width: 42px; height: 42px; border-radius: 50%;
+  width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; transform: translateX(-50%);
   border: 1px solid var(--border); background: transparent; color: var(--muted);
   cursor: pointer; animation: bob 2.4s ease-in-out 1.6s infinite, fade-in .8s 1.4s both;
   &:hover { color: var(--accent); border-color: var(--accent); }
@@ -352,13 +352,13 @@ $ease: cubic-bezier(.22, .61, .36, 1);
 
 
 // Navigation : soulignement animé + section active
-.navbar-links button { position: relative; }
-.navbar-links button::after {
+.navbar-links a { position: relative; }
+.navbar-links a::after {
   content: ""; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px;
   background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .25s $ease;
 }
-.navbar-links button:hover::after, .navbar-links button.active::after { transform: scaleX(1); }
-.navbar-links button.active { color: var(--accent); }
+.navbar-links a:hover::after, .navbar-links a.active::after { transform: scaleX(1); }
+.navbar-links a.active { color: var(--accent); }
 .spin-in { animation: spin-in .4s $ease; }
 
 // Boutons
@@ -380,7 +380,7 @@ $ease: cubic-bezier(.22, .61, .36, 1);
   opacity: 0; transform: translateY(12px); pointer-events: none;
   transition: opacity .3s, transform .3s $ease, background .2s, color .2s;
   &.show { opacity: 1; transform: none; pointer-events: auto; }
-  &:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+  &:hover { background: var(--accent); color: var(--bg); border-color: var(--accent); }
 }
 
 // Changement de thème en douceur
@@ -432,7 +432,7 @@ $wa-dark: #1da851;
 
 // Bouton WhatsApp générique
 .btn.wa { border-color: $wa; color: var(--text); svg { color: $wa; } }
-.btn.wa:hover { background: $wa; border-color: $wa; color: #fff; svg { color: #fff; } }
+.btn.wa:hover { background: $wa; border-color: $wa; color: #0d1116; svg { color: #0d1116; } }
 .btn.full { width: 100%; justify-content: center; white-space: nowrap; padding: 10px 12px; font-size: .9rem; }
 
 // Tarifs
@@ -447,7 +447,7 @@ $wa-dark: #1da851;
 }
 .badge {
   position: absolute; top: -12px; right: 18px;
-  background: var(--accent); color: #fff; font-size: .74rem; font-weight: 700; letter-spacing: .03em;
+  background: #{$accent-dark}; color: #fff; font-size: .74rem; font-weight: 700; letter-spacing: .03em;
   padding: 4px 12px; border-radius: 999px;
 }
 .price-icon {
@@ -493,7 +493,7 @@ $wa-dark: #1da851;
   background: $wa; color: #fff; font-size: 1.35rem;
   &::before {
     content: ""; position: absolute; inset: 0; border-radius: 50%; background: $wa;
-    animation: wa-ping 2.4s ease-out 3s infinite; z-index: -1;
+    animation: wa-ping 2.4s ease-out 3s 3; z-index: -1;
   }
 }
 @keyframes wa-ping { 0% { transform: scale(1); opacity: .6; } 80%, 100% { transform: scale(1.8); opacity: 0; } }
@@ -503,7 +503,7 @@ $wa-dark: #1da851;
 
 @media (max-width: 1100px) {
   .pricing-grid { grid-template-columns: repeat(2, 1fr); }
-  .navbar-links button { padding: 6px 9px; font-size: .98rem; }
+  .navbar-links a { padding: 6px 9px; font-size: .98rem; }
 }
 @media (max-width: 640px) {
   .pricing-grid { grid-template-columns: 1fr; }
@@ -657,3 +657,51 @@ $wa-dark: #1da851;
   .fp-features { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .fp-pin { animation: none; } }
+
+// ═════════════════════════════════════════
+// Revue UI/UX — accessibilité et réservation
+// ═════════════════════════════════════════
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: fixed; top: 8px; left: 8px; z-index: 50;
+  padding: 10px 16px; border-radius: 6px; font-weight: 600;
+  background: var(--text); color: var(--bg);
+  transform: translateY(-150%); transition: transform .15s;
+  &:focus { transform: none; color: var(--bg); }
+}
+main:focus { outline: none; }
+
+// Comment ça marche
+.steps { margin-top: 28px; padding: 22px 26px; h3 { margin: 0 0 12px; font-size: 1.1rem; } }
+.steps-list {
+  margin: 0; padding: 0; list-style: none; counter-reset: step;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+  li {
+    counter-increment: step; position: relative; padding-left: 40px;
+    color: var(--muted); font-size: .95rem; line-height: 1.5;
+    &::before {
+      content: counter(step); position: absolute; left: 0; top: 0;
+      width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+      font-weight: 700; font-size: .9rem; color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+    }
+  }
+}
+@media (max-width: 900px) { .steps-list { grid-template-columns: 1fr; } }
+// 4 colonnes : titres sur 3 lignes au plus, prix alignés
+@media (min-width: 1101px) { .price-card h3 { min-height: 4.05em; } }
+
+// Contact : échec de la copie
+.contact-value.highlight { user-select: all; outline: 2px dashed var(--accent); outline-offset: 4px; border-radius: 2px; }
+.contact-error { margin: 12px 0 0; font-size: .9rem; color: var(--text); }
+
+// Projet phare : lien vers le code
+.fp-link { margin-top: 18px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--border); }
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-float, .wa-float-icon::before, .navbar-links .nav-cta { animation: none !important; }
+  .wa-float-icon::before { opacity: 0; }
+}

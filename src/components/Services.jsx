@@ -36,10 +36,18 @@ export default function Services({ t, contact }) {
               rel="noreferrer"
             >
               <FontAwesomeIcon icon={faWhatsapp} /> {t.bookService}
+              <span className="sr-only"> : {s.name} ({t.newTab})</span>
             </a>
           </Reveal>
         ))}
       </div>
+
+      <Reveal className="steps card">
+        <h3>{t.stepsTitle}</h3>
+        <ol className="steps-list">
+          {t.steps.map((step) => <li key={step}>{step}</li>)}
+        </ol>
+      </Reveal>
 
       <Reveal className="payments card">
         <div className="payments-head">

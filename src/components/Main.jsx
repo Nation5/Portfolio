@@ -17,8 +17,8 @@ export default function Main({ t, contact }) {
             <span className="dot" /> {t.available}
           </span>
           <div className="socials enter" style={{ "--d": "200ms" }}>
-            <a href={contact.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><FontAwesomeIcon icon={faLinkedin} /></a>
-            <a href={contact.github} target="_blank" rel="noreferrer" aria-label="GitHub"><FontAwesomeIcon icon={faGithub} /></a>
+            <a href={contact.linkedin} target="_blank" rel="noreferrer" aria-label={`LinkedIn (${t.newTab})`}><FontAwesomeIcon icon={faLinkedin} /></a>
+            <a href={contact.github} target="_blank" rel="noreferrer" aria-label={`GitHub (${t.newTab})`}><FontAwesomeIcon icon={faGithub} /></a>
           </div>
           <h1 className="enter" style={{ "--d": "300ms" }}>{t.name}</h1>
           <p className="hero-role enter" style={{ "--d": "450ms" }}>
@@ -29,22 +29,24 @@ export default function Main({ t, contact }) {
             {t.intro.map((part, i) => (typeof part === "string" ? part : <strong key={i}>{part.b}</strong>))}
           </p>
           <div className="hero-actions enter" style={{ "--d": "750ms" }}>
-            <button className="pill primary" onClick={() => document.getElementById("services")?.scrollIntoView({ behavior: "smooth" })}>
-              <FontAwesomeIcon icon={faCalendarCheck} /> {t.book}
-            </button>
-            <a className="pill wa" href={waLink(contact.whatsapp, t.whatsappHello)} target="_blank" rel="noreferrer">
+            <a className="pill primary" href="#services">
+              <FontAwesomeIcon icon={faCalendarCheck} /> {t.seeRates}
+            </a>
+            <a
+              className="pill wa"
+              href={waLink(contact.whatsapp, t.whatsappHello)}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${t.whatsappCta} (${t.newTab})`}
+            >
               <FontAwesomeIcon icon={faWhatsapp} /> {t.whatsappCta}
             </a>
           </div>
         </div>
       </div>
-      <button
-        className="scroll-hint"
-        onClick={() => document.getElementById("expertise")?.scrollIntoView({ behavior: "smooth" })}
-        aria-label={t.nav[0][0]}
-      >
+      <a className="scroll-hint" href="#expertise" aria-label={t.nav[0][0]}>
         <FontAwesomeIcon icon={faArrowDown} />
-      </button>
+      </a>
     </section>
   );
 }
