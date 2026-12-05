@@ -54,6 +54,13 @@ export default function Navigation({ t, contact, mode, onModeChange, lang, onLan
     <header ref={headerRef} className={`navbar${scrolled ? " scrolled" : ""}`}>
       <div className="navbar-inner">
         <div className="navbar-left">
+          <a className="brand" href="#top" aria-label="Nation5">
+            <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+              <path d="M4 96V4A44 44 0 0 1 48 48V96Z" />
+              <path d="M96 4V96A44 44 0 0 1 52 52V4Z" />
+            </svg>
+            <span>Nation5</span>
+          </a>
           <button
             ref={menuBtnRef}
             className="icon-btn menu-btn"
