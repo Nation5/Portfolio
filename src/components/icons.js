@@ -1,7 +1,7 @@
 import {
   faDatabase, faChartLine, faMapLocationDot, faTableList, faMobileScreen,
   faDiagramProject, faNetworkWired, faCode, faMicrochip, faRobot,
-  faMap, faBolt, faGlobe, faLayerGroup,
+  faMap, faBolt, faGlobe, faLayerGroup, faIdCard, faStore,
   faBriefcase, faGraduationCap, faSun, faMoon, faBars, faXmark,
   faEnvelope, faPhone, faLocationDot, faFileArrowDown, faArrowDown,
 } from "@fortawesome/free-solid-svg-icons";
@@ -22,6 +22,8 @@ export const topicIcons = {
   bolt: faBolt,
   globe: faGlobe,
   layers: faLayerGroup,
+  idcard: faIdCard,
+  store: faStore,
 };
 
 export {
