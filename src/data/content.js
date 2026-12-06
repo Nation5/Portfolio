@@ -95,13 +95,13 @@ export const content = {
       {
         icon: "database",
         title: "Données, analyse et SIG",
-        text: "Collecte mobile, nettoyage, systèmes d'information, tableaux de bord et cartographie pour transformer les données en décisions.",
+        text: "Collecte mobile, nettoyage, systèmes d'information, tableaux de bord et cartes qui servent à préparer les réunions de coordination et les déplacements des équipes.",
         tools: ["DHIS2", "KoboToolbox", "ODK", "Power BI", "Excel avancé", "QGIS"],
       },
       {
         icon: "project",
         title: "Suivi-évaluation et gestion de projet",
-        text: "Pilotage de projets de bout en bout : planification, coordination des équipes, suivi des indicateurs, évaluation des résultats et rapportage aux partenaires.",
+        text: "Pilotage de projets, de la planification au rapportage aux partenaires, en passant par la coordination des équipes, le suivi des indicateurs et l'évaluation des résultats.",
         tools: ["Gestion de projet", "Suivi-évaluation (S&E)", "Cadre logique", "Indicateurs", "Rapportage"],
       },
       {
@@ -130,7 +130,7 @@ export const content = {
       name: "SyntroGIS",
       tagline: "Bibliothèque SIG légère pour React",
       link: null, // adresse du dépôt GitHub de SyntroGIS (ex. "https://github.com/Nation5/SyntroGIS")
-      text: "SyntroGIS est une bibliothèque React légère pour les applications SIG. Elle intègre les fonctionnalités cartographiques, la gestion des données spatiales et la visualisation dans les applications React, avec un minimum de code.",
+      text: "SyntroGIS est une bibliothèque React légère pour les applications SIG. Elle ajoute des cartes, la gestion des données spatiales et la visualisation aux applications React, avec un minimum de code.",
       features: [
         { icon: "map", label: "Intégration SIG simplifiée" },
         { icon: "bolt", label: "Rendu cartographique en temps réel" },
@@ -290,13 +290,13 @@ export const content = {
       {
         icon: "database",
         title: "Data, analysis & GIS",
-        text: "Mobile data collection, cleaning, information systems, dashboards and mapping that turn data into decisions.",
+        text: "Mobile data collection, cleaning, information systems, and dashboards and maps used to prepare coordination meetings and plan field team movements.",
         tools: ["DHIS2", "KoboToolbox", "ODK", "Power BI", "Advanced Excel", "QGIS"],
       },
       {
         icon: "project",
         title: "M&E and project management",
-        text: "End-to-end project delivery: planning, team coordination, indicator monitoring, results evaluation and reporting to partners.",
+        text: "Running projects from planning to partner reporting, including team coordination, indicator monitoring and results evaluation.",
         tools: ["Project management", "Monitoring & evaluation", "Logframe", "Indicators", "Reporting"],
       },
       {
@@ -325,7 +325,7 @@ export const content = {
       name: "SyntroGIS",
       tagline: "Lightweight GIS for React",
       link: null, // adresse du dépôt GitHub de SyntroGIS (ex. "https://github.com/Nation5/SyntroGIS")
-      text: "SyntroGIS is a lightweight React library for GIS applications. It integrates map functionalities, spatial data handling and visualizations into React apps with minimal boilerplate.",
+      text: "SyntroGIS is a lightweight React library for GIS applications. It adds maps, spatial data handling and visualisations to React apps with minimal boilerplate.",
       features: [
         { icon: "map", label: "Easy GIS integration" },
         { icon: "bolt", label: "Real-time map rendering" },
