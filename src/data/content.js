@@ -132,18 +132,6 @@ export const content = {
       },
     ],
 
-    historyTitle: "Formation",
-    history: [
-      {
-        type: "school",
-        date: "2026 — en cours",
-        title: "Master en génie électrique et électronique",
-        org: "İstanbul Medipol University",
-        place: "Turquie — 1re année",
-        text: "",
-      },
-    ],
-
     featuredLabel: "Projet phare",
     viewCode: "Voir le code",
     featured: {
@@ -344,18 +332,6 @@ export const content = {
         title: "Electronics, telecoms & IoT",
         text: "Embedded systems, sensors and wireless communications, from prototype design to performance simulation.",
         tools: ["IoT", "Arduino", "MATLAB", "Proteus", "Telecommunications"],
-      },
-    ],
-
-    historyTitle: "Education",
-    history: [
-      {
-        type: "school",
-        date: "2026 — ongoing",
-        title: "Master in Electrical and Electronics Engineering",
-        org: "İstanbul Medipol University",
-        place: "Türkiye — 1st year",
-        text: "",
       },
     ],
 
