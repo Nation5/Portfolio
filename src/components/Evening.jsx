@@ -18,7 +18,7 @@ export default function Evening({ t, h, contact }) {
           <div><dt>{h.phone}</dt><dd><a href={`tel:+${contact.whatsapp}`}>{contact.phone}</a></dd></div>
           <div><dt>{h.mail}</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>
           <div><dt>{h.where}</dt><dd>{contact.location.replaceAll(" · ", ", ")}</dd></div>
-          <div><dt>{h.links}</dt><dd><a href={contact.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>, <a href={contact.github} target="_blank" rel="noreferrer">GitHub</a></dd></div>
+          <div><dt>{h.links}</dt><dd><a href={contact.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></dd></div>
         </dl>
       </div>
       <motion.p className="word" aria-hidden="true" style={still ? {} : { y }}>Nation5</motion.p>

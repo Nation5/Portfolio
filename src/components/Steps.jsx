@@ -12,9 +12,8 @@ function Visual({ i, v, t }) {
   if (i === 1) return <motion.div {...show}><div className="paper">{v.map((x) => <motion.p key={x} variants={it}><svg viewBox="0 0 20 20"><motion.path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" variants={{ off: { pathLength: 0 }, on: { pathLength: 1, transition: { duration: 0.5, delay: 0.15 } } }} /></svg>{x}</motion.p>)}</div></motion.div>;
   if (i === 2) return <motion.div {...show}>{t.paymentMethods.map((x) => <motion.p key={x} variants={it}>{x}</motion.p>)}<motion.b variants={it}>{v[0]}</motion.b></motion.div>;
   return (
-    <motion.div {...show}><div className="web"><div className="url"><i /><i /><i /><span>{v[0]}</span></div>
-      {["a", "b", "c", "d", "e"].map((x) => <motion.div key={x} className={x} variants={it} />)}
-      <motion.b variants={it}>{v[1]}</motion.b></div></motion.div>
+    <motion.div {...show}><motion.div className="web" variants={it}><img src={`${import.meta.env.BASE_URL}scenes/boutique.webp`} alt="" width="1400" height="721" loading="lazy" /></motion.div>
+      <motion.b variants={it}>{v[0]}</motion.b></motion.div>
   );
 }
 
