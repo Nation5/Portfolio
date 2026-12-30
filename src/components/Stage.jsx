@@ -23,7 +23,7 @@ function Card({ w, i, geo, y, rise, still }) {
   return (
     <li>
       <motion.div className="card" style={{ x, y: ty, scale, rotate }}>
-        <div className="shot"><img src={w.img} alt={w.name} width="1400" height="933" /></div>
+        <div className="shot"><img src={w.img} alt={w.name} width="1680" height="1120" /></div>
         <motion.div className="cap" style={{ opacity: cap }}><h3>{w.name}</h3><p>{w.text}</p></motion.div>
       </motion.div>
     </li>

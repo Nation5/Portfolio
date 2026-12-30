@@ -11,9 +11,9 @@ export default function Evening({ t, h, contact }) {
   const y = useTransform(scrollYProgress, [0.35, 1], ["75%", "0%"]);
   return (
     <footer className="evening" ref={ref}>
-      <img className="sky" src={`${B}scenes/circuit.webp`} alt="" loading="lazy" />
+      <img className="sky" src={`${B}scenes/soir.webp`} alt="" loading="lazy" />
       <div className="wrap eve-in">
-        <div className="eve-top"><Words lines={h.endTitle} /><WaButton contact={contact} text={t.whatsappHello} newTab={t.newTab} className="btn gold">{h.write}</WaButton></div>
+        <div className="eve-top"><Words lines={h.endTitle} /><WaButton contact={contact} text={t.whatsappHello} newTab={t.newTab}>{h.write}</WaButton></div>
         <dl>
           <div><dt>{h.phone}</dt><dd><a href={`tel:+${contact.whatsapp}`}>{contact.phone}</a></dd></div>
           <div><dt>{h.mail}</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>
@@ -22,6 +22,7 @@ export default function Evening({ t, h, contact }) {
         </dl>
       </div>
       <motion.p className="word" aria-hidden="true" style={still ? {} : { y }}>Nation5</motion.p>
+      <img className="grass" src={`${B}scenes/herbe.webp`} alt="" loading="lazy" />
       <p className="wrap legal">© {new Date().getFullYear()} Nation5. {h.rights} {h.credits}</p>
     </footer>
   );

@@ -1,5 +1,5 @@
 // Textes de l'accueil (FR et EN). Tarifs, services et expertise restent dans content.js.
-const img = (n) => `${import.meta.env.BASE_URL}scenes/p-${n}.webp`;
+const img = (n) => `${import.meta.env.BASE_URL}scenes/e-${n}.webp`;
 const work = (rows) => rows.map(([id, name, text]) => ({ id, name, text, img: img(id) }));
 
 export const home = {
@@ -33,7 +33,7 @@ export const home = {
       app: "Carnet de commandes", item: "Parfum Nzela 50 ml", meta: "Mobile money, livraison à Golf", amount: "45 000 FC",
       st: ["Nouvelle", "Préparée", "Livrée"], paid: "Payée", total: "encaissé aujourd'hui", before: 180000, after: 225000, unit: "FC",
     },
-    stepsNav: "Étapes", rackAlt: "Baies réseau ouvertes, câbles orange et bleus et voyants verts allumés", credits: "Photos : Taylor Vick et Adi Goldstein (Unsplash), Poly Haven.",
+    stepsNav: "Étapes", rackAlt: "Baies réseau ouvertes, câbles orange et bleus et voyants verts allumés", credits: "Photo des baies réseau : Taylor Vick (Unsplash).",
     stepsTitle: ["Du premier message", "à la mise en ligne."],
     steps: [
       { t: "Vous m'écrivez", d: "Vous me dites ce que vous vendez et ce qui vous fait perdre du temps. Pas besoin de vocabulaire technique.", v: ["Bonjour, je vends des pagnes.", "Mes clientes me demandent des photos toute la journée.", "Compris. On met votre catalogue en ligne."] },
@@ -108,7 +108,7 @@ export const home = {
       app: "Order book", item: "Nzela perfume 50 ml", meta: "Mobile money, delivery to the Golf area", amount: "45,000 FC",
       st: ["New", "Prepared", "Delivered"], paid: "Paid", total: "collected today", before: 180000, after: 225000, unit: "FC",
     },
-    stepsNav: "Steps", rackAlt: "Open network racks with orange and blue cables and lit green lights", credits: "Photos: Taylor Vick and Adi Goldstein (Unsplash), Poly Haven.",
+    stepsNav: "Steps", rackAlt: "Open network racks with orange and blue cables and lit green lights", credits: "Network rack photo: Taylor Vick (Unsplash).",
     stepsTitle: ["From the first message", "to going live."],
     steps: [
       { t: "You write to me", d: "Tell me what you sell and what wastes your time. No technical words needed.", v: ["Hello, I sell fabrics.", "My customers ask me for photos all day long.", "Got it. Let's put your catalogue online."] },

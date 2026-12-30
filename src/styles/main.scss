@@ -1,4 +1,4 @@
-// Vraies photos : baies réseau en accueil, circuit imprimé en bas de page.
+// Vraies photos : baies réseau en accueil, montagne au soir en bas de page.
 :root { --encre: #10272e; --brume: #4a6069; --lac: #0b2f3a; --nuit: #071f27; --ciel: #e4eef5; --trait: #d3dee4; --accent: #1b7f96; --or: #ffc676; }
 * { box-sizing: border-box; min-width: 0; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 90px; }
@@ -149,13 +149,12 @@ h1 { font-size: clamp(2.3rem, 5.2vw, 5rem); line-height: 1.02; max-width: 13ch; 
 .opts { display: flex; flex-wrap: wrap; gap: 9px; justify-content: flex-end; button:not(.again) { border: 0; background: #fff; box-shadow: inset 0 0 0 1.5px #b5c8d1; border-radius: 14px; min-height: 46px; padding: 8px 17px; font-weight: 500; cursor: pointer; transition: background .15s, color .15s; &:hover { background: var(--encre); color: #fff; } } .again { border: 0; background: none; text-decoration: underline; min-height: 46px; cursor: pointer; } }
 
 // Le soir
-.evening { position: relative; overflow: hidden; background: #050d10; color: #fff; min-height: max(760px, 56vw); display: flex; flex-direction: column; .two { color: var(--or); }
-  .sky { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .5; max-width: none; }
-  &::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(#050d10 4%, rgba(5, 13, 16, .35) 55%, rgba(5, 13, 16, .8)); } }
+.evening { position: relative; overflow: hidden; background: #1a1a0c; color: #1f1512; min-height: max(820px, 66vw); display: flex; flex-direction: column; .two { color: #7a2f14; }
+  .sky, .grass { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; max-width: none; } .grass { pointer-events: none; } }
 .eve-in { position: relative; z-index: 2; padding-top: clamp(70px, 7vw, 110px); h2 { font-size: clamp(2.1rem, 4.2vw, 3.6rem); }
-  dl { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 20px 30px; margin-top: 36px; background: rgba(12, 32, 38, .82); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); border-radius: 24px; padding: 26px 32px; } dt { font-size: .95rem; color: #b5cad0; } dd { font-weight: 600; font-size: 1.08rem; overflow-wrap: anywhere; } }
+  dl { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 20px 30px; margin-top: 36px; background: rgba(255, 246, 236, .74); border-radius: 24px; padding: 26px 32px; } dt { font-size: .95rem; } dd { font-weight: 600; font-size: 1.08rem; overflow-wrap: anywhere; } }
 .eve-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; }
-.word { position: absolute; z-index: 1; left: 0; right: 0; bottom: 74px; text-align: center; font-weight: 700; font-size: 25vw; line-height: .74; letter-spacing: -.06em; color: #fff; }
+.word { position: absolute; left: 0; right: 0; bottom: 14%; text-align: center; font-weight: 700; font-size: 25vw; line-height: .74; letter-spacing: -.06em; color: #ffe9cf; }
 .legal { position: relative; z-index: 2; margin-top: auto !important; padding: 20px 0; color: #fff; font-size: .95rem; }
 .float { position: fixed; right: 20px; bottom: 20px; z-index: 25; .btn { box-shadow: 0 16px 34px -12px rgba(16, 39, 46, .7), 0 0 0 1.5px rgba(255, 255, 255, .35); } }
 
@@ -168,7 +167,7 @@ h1 { font-size: clamp(2.3rem, 5.2vw, 5rem); line-height: 1.02; max-width: 13ch; 
   .rows li { grid-template-columns: 1fr auto; .cost { text-align: left; } > div { grid-column: 1 / -1; } }
   .skills { columns: 1; } .tin { grid-template-columns: 1fr; img { width: 96px; } } .ty { font-size: .95rem; }
   .facts { grid-template-columns: 1fr; dd { max-width: none; } }
-  .eve-in dl { grid-template-columns: 1fr; padding: 22px; } .evening { min-height: 860px; } .word { bottom: 110px; font-size: 28vw; } .log { height: 270px; }
+  .eve-in dl { grid-template-columns: 1fr; padding: 22px; } .evening { min-height: 1020px; } .word { bottom: 21%; font-size: 28vw; } .log { height: 270px; }
   .float { right: 14px; bottom: 14px; .btn { min-height: 50px; padding: 0 18px; } }
   h1 { font-size: clamp(2.1rem, 9.2vw, 4rem); } .hero-text { padding-top: 118px; > p { font-size: 1.06rem; margin: 18px 0 24px; } } .rack img { min-width: 100%; right: -30%; } .rack::after { background: linear-gradient(rgba(29, 28, 29, .55), rgba(29, 28, 29, .72) 55%, rgba(20, 19, 20, .35)); }
   .scene { padding-top: 30px; }
