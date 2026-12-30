@@ -51,7 +51,7 @@ export const home = {
     bio: [
       "Je suis Nation5, ICT Officer et coach en intelligence artificielle. J'ai appris le métier en gardant des réseaux, des ordinateurs et des bases de données en marche pour des équipes de terrain.",
       "Aujourd'hui, je construis des outils pour les commerçants et les PME. C'est moi qui vous réponds, et c'est moi qui construis.",
-      "Je suis en première année de master en génie électrique et électronique à l'İstanbul Medipol University. Je travaille à distance ou sur place, en RDC, en Afrique et ailleurs.",
+      "Je travaille à distance ou sur place, en RDC, en Afrique et ailleurs.",
     ],
     fieldTitle: "Pour les ONG et les organisations", fieldPast: "Missions et projets déjà réalisés",
     photoAlt: "Portrait de Nation5",
@@ -125,7 +125,7 @@ export const home = {
     bio: [
       "I'm Nation5, ICT Officer and AI coach. I learned the job by keeping networks, computers and databases running for teams in the field.",
       "Today I build tools for shopkeepers and small businesses. I answer you, and I build it.",
-      "I'm in the first year of a master's in electrical and electronics engineering at İstanbul Medipol University. I work remotely or on site, in the DRC, across Africa and beyond.",
+      "I work remotely or on site, in the DRC, across Africa and beyond.",
     ],
     fieldTitle: "For NGOs and organisations", fieldPast: "Past assignments and projects",
     photoAlt: "Portrait of Nation5",
