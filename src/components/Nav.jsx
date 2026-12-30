@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
-import { Logo, WaButton } from "./ui";
+import { Logo } from "./ui";
 
 // Barre complète en haut de page ; se réduit en capsule (section en cours + progression) quand on descend.
-export default function Nav({ t, h, contact, lang, onLang }) {
+export default function Nav({ t, h, lang, onLang }) {
   const { scrollY, scrollYProgress } = useScroll();
   const [mini, setMini] = useState(false);
   const [open, setOpen] = useState(false);
@@ -28,7 +28,7 @@ export default function Nav({ t, h, contact, lang, onLang }) {
     return () => document.removeEventListener("keydown", key);
   }, []);
 
-  const label = h.nav.find(([, id]) => id === here)?.[0] ?? (here === "day" ? h.demoNav : h.start);
+  const label = h.nav.find(([, id]) => id === here)?.[0] ?? ({ day: h.demoNav, steps: h.stepsNav }[here] ?? h.start);
   const spring = { type: "spring", stiffness: 380, damping: 36 };
 
   return (
@@ -49,7 +49,6 @@ export default function Nav({ t, h, contact, lang, onLang }) {
               <div className="langs" role="group" aria-label={t.langLabel}>
                 {["fr", "en"].map((l) => <button key={l} lang={l} aria-pressed={lang === l} aria-label={t.langNames[l]} onClick={() => onLang(l)}>{l.toUpperCase()}</button>)}
               </div>
-              <WaButton contact={contact} text={t.whatsappHello} newTab={t.newTab} className="btn small cta">{h.write}</WaButton>
               <button className="burger" aria-expanded={open} aria-label={open ? h.close : h.menu} onClick={() => setOpen(!open)}><i /><i /></button>
             </>
           )}

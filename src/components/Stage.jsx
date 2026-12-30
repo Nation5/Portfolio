@@ -6,12 +6,12 @@ const B = import.meta.env.BASE_URL;
 const clamp = (v) => Math.min(1, Math.max(0, v));
 const ease = (v) => v * v * (3 - 2 * v);
 
-// Places des six projets derrière la colline : centre (fraction de la largeur), hauteur (fraction de la carte), angle
+// Places des six projets sur le bord bas de la photo : centre (fraction de la largeur), hauteur (fraction de la carte), angle
 const WIDE = [[0.085, 0.02, -6], [0.25, -0.1, 3], [0.417, 0.04, -3], [0.583, 0.02, 4], [0.75, -0.12, -3], [0.915, 0.0, 6]];
 const PHONE = [[0.17, 0.02, -6], [0.6, -0.08, 4], [1.03, 0.04, -4], [1.4, 0, 3], [1.8, 0, -3], [2.2, 0, 4]];
 
 function Card({ w, i, geo, y, rise, still }) {
-  // 0 : debout derrière la colline ; 1 : rangé dans la grille
+  // 0 : posé sur le bord de la photo ; 1 : rangé dans la grille
   const p = useTransform(y, (v) => (still || !geo ? 1 : ease(clamp((v / geo.H - 0.02 - i * 0.025) / 0.62))));
   const g = geo?.cards[i];
   const mix = (a) => (g ? (1 - p.get()) * a : 0);
@@ -41,10 +41,10 @@ export default function Stage({ t, h, contact }) {
     const measure = () => {
       const S = stage.current.getBoundingClientRect(), H = hero.current.offsetHeight, W = S.width;
       const phone = W < 760, slots = phone ? PHONE : WIDE, cw = phone ? W * 0.46 : W * 0.158;
-      const imgH = Math.max(H, W / 1.6), ground = H - imgH * 0.27;
+      
       const cards = [...grid.current.children].map((li, i) => {
         const r = li.getBoundingClientRect(), sh = r.width * (933 / 1400), [cx, cy, rot] = slots[i], ch = cw * (933 / 1400);
-        return { dx: cx * W - (r.left - S.left + r.width / 2), dy: ground + ch * ((phone ? 0.24 : 0.2) + cy) - (r.top - S.top + sh / 2), s: cw / r.width, r: rot, h: ch };
+        return { dx: cx * W - (r.left - S.left + r.width / 2), dy: H + ch * (cy - 0.12) - (r.top - S.top + sh / 2), s: cw / r.width, r: rot, h: ch };
       });
       setGeo({ H, cards });
     };
@@ -59,24 +59,20 @@ export default function Stage({ t, h, contact }) {
   const op = useTransform(scrollY, at(0.05, 0.36, 1, 0));
   const blur = useTransform(scrollY, (v) => `blur(${at(0.05, 0.36, 0, 16)(v)}px)`);
   const up = useTransform(scrollY, at(0, 0.5, 0, -70));
-  const sky = useTransform(scrollY, at(0, 1, 0, 90));
-  const hill = useTransform(scrollY, at(0.1, 0.42, 1, 0));
+  const drift = useTransform(scrollY, at(0, 1, 0, 110));
 
   return (
     <div className="stage" ref={stage}>
       <section className="hero" id="top" data-nav="top" ref={hero}>
-        <div className="land"><motion.img style={still ? {} : { y: sky }} src={`${B}scenes/jour.webp`} srcSet={`${B}scenes/jour-1400.webp 1400w, ${B}scenes/jour.webp 2400w`} sizes="max(100vw, 160vh)" alt="" fetchPriority="high" /></div>
+        <div className="rack"><motion.img style={still ? {} : { y: drift }} src={`${B}scenes/reseau.webp`} alt={h.rackAlt} width="1920" height="1077" fetchPriority="high" /></div>
         <motion.div className="wrap hero-text" style={still ? {} : { opacity: op, filter: blur, y: up }}>
           <Words as="h1" lines={h.title} now delay={0.1} />
           <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.75, duration: 0.7 }}>{h.lead}</motion.p>
-          <motion.div className="acts" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 0.7 }}>
-            <WaButton contact={contact} text={t.whatsappHello} newTab={t.newTab}>{h.write}</WaButton>
-            <a className="btn plain" href="#projects">{h.seeWork}</a>
+          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 0.7 }}>
+            <WaButton contact={contact} text={t.whatsappHello} newTab={t.newTab} className="btn gold">{h.write}</WaButton>
           </motion.div>
         </motion.div>
       </section>
-
-      <motion.div className="land hill" style={{ opacity: hill }} aria-hidden="true"><motion.img style={still ? {} : { y: sky }} src={`${B}scenes/jour-g.webp`} alt="" /></motion.div>
 
       <section className="work" id="projects" data-nav="projects">
         <div className="trades" aria-hidden="true"><div>{[0, 1].map((k) => <p key={k}>{h.trades.map((x) => <span key={x}>{x}</span>)}</p>)}</div></div>

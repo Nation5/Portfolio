@@ -1,14 +1,13 @@
 // Textes de l'accueil (FR et EN). Tarifs, services et expertise restent dans content.js.
-const img = (n) => `${import.meta.env.BASE_URL}scenes/s-${n}.webp`;
+const img = (n) => `${import.meta.env.BASE_URL}scenes/p-${n}.webp`;
 const work = (rows) => rows.map(([id, name, text]) => ({ id, name, text, img: img(id) }));
 
 export const home = {
   fr: {
-    nav: [["Réalisations", "projects"], ["Étapes", "steps"], ["Tarifs", "services"], ["À propos", "about"], ["Contact", "contact"]],
+    nav: [["Réalisations", "projects"], ["Tarifs", "services"], ["À propos", "about"], ["Contact", "contact"]],
     start: "Accueil", demoNav: "Au quotidien", write: "Écrire sur WhatsApp", menu: "Ouvrir le menu", close: "Fermer le menu", pause: "Mettre l'animation en pause", play: "Relancer l'animation",
     title: ["Vos clients sont sur leur téléphone.", "Votre commerce aussi."],
     lead: "Je crée des sites, des boutiques en ligne et des applications pour les commerçants et les PME. On vous trouve, on commande, on vous écrit sur WhatsApp.",
-    seeWork: "Voir les réalisations",
     trades: ["Boutiques", "Pharmacies", "Ateliers de couture", "Restaurants", "Dépôts", "Salons de coiffure", "Quincailleries", "Pâtisseries", "Cabinets"],
     workTitle: ["Les dernières", "réalisations"],
     workNote: "Interfaces réelles, remplies avec des données d'exemple.",
@@ -34,6 +33,7 @@ export const home = {
       app: "Carnet de commandes", item: "Parfum Nzela 50 ml", meta: "Mobile money, livraison à Golf", amount: "45 000 FC",
       st: ["Nouvelle", "Préparée", "Livrée"], paid: "Payée", total: "encaissé aujourd'hui", before: 180000, after: 225000, unit: "FC",
     },
+    stepsNav: "Étapes", rackAlt: "Baies réseau ouvertes, câbles orange et bleus et voyants verts allumés", credits: "Photos : Taylor Vick et Adi Goldstein (Unsplash), Poly Haven.",
     stepsTitle: ["Du premier message", "à la mise en ligne."],
     steps: [
       { t: "Vous m'écrivez", d: "Vous me dites ce que vous vendez et ce qui vous fait perdre du temps. Pas besoin de vocabulaire technique.", v: ["Bonjour, je vends des pagnes.", "Mes clientes me demandent des photos toute la journée.", "Compris. On met votre catalogue en ligne."] },
@@ -79,11 +79,10 @@ export const home = {
     phone: "Téléphone et WhatsApp", mail: "E-mail", where: "Zone", links: "Liens", rights: "Tous droits réservés.",
   },
   en: {
-    nav: [["Work", "projects"], ["Steps", "steps"], ["Rates", "services"], ["About", "about"], ["Contact", "contact"]],
+    nav: [["Work", "projects"], ["Rates", "services"], ["About", "about"], ["Contact", "contact"]],
     start: "Home", demoNav: "Day to day", write: "Message on WhatsApp", menu: "Open menu", close: "Close menu", pause: "Pause the animation", play: "Play the animation",
     title: ["Your customers are on their phones.", "Your shop should be too."],
     lead: "I build websites, online shops and apps for shopkeepers and small businesses. People find you, order, and message you on WhatsApp.",
-    seeWork: "See the work",
     trades: ["Shops", "Pharmacies", "Tailors", "Restaurants", "Warehouses", "Hair salons", "Hardware stores", "Bakeries", "Practices"],
     workTitle: ["The latest", "projects"],
     workNote: "Real interfaces filled with sample data, shown here in French.",
@@ -109,6 +108,7 @@ export const home = {
       app: "Order book", item: "Nzela perfume 50 ml", meta: "Mobile money, delivery to the Golf area", amount: "45,000 FC",
       st: ["New", "Prepared", "Delivered"], paid: "Paid", total: "collected today", before: 180000, after: 225000, unit: "FC",
     },
+    stepsNav: "Steps", rackAlt: "Open network racks with orange and blue cables and lit green lights", credits: "Photos: Taylor Vick and Adi Goldstein (Unsplash), Poly Haven.",
     stepsTitle: ["From the first message", "to going live."],
     steps: [
       { t: "You write to me", d: "Tell me what you sell and what wastes your time. No technical words needed.", v: ["Hello, I sell fabrics.", "My customers ask me for photos all day long.", "Got it. Let's put your catalogue online."] },
