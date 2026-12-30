@@ -27,7 +27,7 @@ export const home = {
       { h: "17:40", t: "Il tient vos comptes", d: "Livrée, payée : le total de la journée se met à jour tout seul." },
     ],
     demo: {
-      note: "Exemple avec des données fictives", contact: "Grâce N.", online: "en ligne",
+      note: "Exemple avec des données fictives", contact: "Grâce N.", online: "en ligne", today: "Aujourd'hui", write: "Message", shop: "Votre boutique en ligne", tabs: ["Commandes", "Clients", "Bilan"], more: [["Jonas B.", "Montre Tango + bracelet", "95 000 FC"], ["Mireille K.", "2 pagnes wax, 1 sac", "85 000 FC"]],
       msg: "Bonjour, je prends le parfum Nzela 50 ml. Vous livrez au quartier Golf ?",
       reply: "Bonjour Grâce, votre commande est bien notée : parfum Nzela 50 ml. Total : 45 000 FC. Livraison au quartier Golf, nous vous appelons avant de passer.",
       app: "Carnet de commandes", item: "Parfum Nzela 50 ml", meta: "Mobile money, livraison à Golf", amount: "45 000 FC",
@@ -102,7 +102,7 @@ export const home = {
       { h: "17:40", t: "It keeps your accounts", d: "Delivered, paid: the day's total updates by itself." },
     ],
     demo: {
-      note: "Example with made-up data", contact: "Grâce N.", online: "online",
+      note: "Example with made-up data", contact: "Grâce N.", online: "online", today: "Today", write: "Message", shop: "Your online shop", tabs: ["Orders", "Customers", "Summary"], more: [["Jonas B.", "Tango watch + bracelet", "95,000 FC"], ["Mireille K.", "2 wax fabrics, 1 bag", "85,000 FC"]],
       msg: "Hello, I'll take the Nzela perfume, 50 ml. Do you deliver to the Golf area?",
       reply: "Hello Grâce, your order is confirmed: Nzela perfume 50 ml. Total: 45,000 FC. Delivery to the Golf area, we will call before we come.",
       app: "Order book", item: "Nzela perfume 50 ml", meta: "Mobile money, delivery to the Golf area", amount: "45,000 FC",

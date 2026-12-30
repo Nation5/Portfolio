@@ -20,14 +20,19 @@ const pop = (d) => ({ initial: { opacity: 0, y: 18, scale: 0.94 }, animate: { op
 
 function Screen({ step, d, h, locale }) {
   return (
-    <div className="phone" aria-hidden="true">
-      <div className="stat"><span>{h.day[step].h}</span><i /><svg viewBox="0 0 44 12"><path d="M0 8h3v4H0zM5 6h3v6H5zM10 3h3v9h-3zM15 0h3v12h-3z" /><rect x="24" y="1" width="17" height="10" rx="3" fill="none" stroke="currentColor" /><rect x="26" y="3" width="11" height="6" rx="1.5" /></svg></div>
+    <div className="iph" aria-hidden="true">
+    <div className="phone">
+      <div className="stat"><span>{h.day[step].h}</span><svg viewBox="334 22 82 20"><rect x="336" y="33.5" width="3.4" height="4.8" rx="1" /><rect x="341.4" y="31" width="3.4" height="7.3" rx="1" /><rect x="346.8" y="28.2" width="3.4" height="10.1" rx="1" /><rect x="352.2" y="25.3" width="3.4" height="13" rx="1" /><path d="M363 30.3a12.2 12.2 0 0 1 17 0M366.6 33.6a7.3 7.3 0 0 1 9.8 0" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" /><circle cx="371.5" cy="36.6" r="1.8" /><rect x="386.6" y="25.6" width="24.6" height="12.4" rx="4" fill="none" stroke="currentColor" strokeOpacity=".4" /><rect x="388.6" y="27.6" width="18.4" height="8.4" rx="2.4" /></svg></div>
       <AnimatePresence mode="popLayout">
         {step === 0 ? (
           <motion.div className="chat" key="chat" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, x: -60 }}>
-            <div className="who"><b>G</b><span>{d.contact}<small>{d.online}</small></span></div>
+            <div className="who"><svg viewBox="0 0 12 20"><path d="M10 2 2 10l8 8" /></svg><b>G</b><span>{d.contact}<small>{d.online}</small></span><svg className="call" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z" /></svg></div>
+            <p className="when">{d.today}</p>
             <motion.p className="dots" initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0], height: [38, 38, 38, 0], marginTop: [18, 18, 18, 0] }} transition={{ duration: 1.5, times: [0, 0.1, 0.9, 1] }}><i /><i /><i /></motion.p>
-            <motion.p className="in" {...pop(1.5)}>{d.msg}<small>16:05</small></motion.p>
+            <motion.div className="in" {...pop(1.5)}>
+              <div className="prod"><svg viewBox="0 0 40 48"><rect x="15" y="3" width="10" height="9" rx="2" fill="#c98a35" /><rect x="17" y="12" width="6" height="4" fill="#e8c48b" /><rect x="6" y="16" width="28" height="29" rx="6" fill="#fff" fillOpacity=".75" /><path d="M6 28h28v11a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z" fill="#e79a4a" /></svg><span><b>{d.item}</b>{d.amount}<small>{d.shop}</small></span></div>
+              {d.msg}<small>16:05</small></motion.div>
+            <div className="type"><span>{d.write}</span><b><svg viewBox="0 0 24 24"><path d="M3 11.5 21 3l-7.5 18-2.7-7.3z" /></svg></b></div>
           </motion.div>
         ) : (
           <motion.div className="app" key="app" initial={{ opacity: 0, x: 60 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }}>
@@ -38,9 +43,14 @@ function Screen({ step, d, h, locale }) {
               <div className="tags">{d.st.map((s, i) => <span key={s} className={(step === 2 ? 2 : 0) === i ? "on" : ""}>{s}</span>)}<span className={step === 2 ? "on paid" : ""}>{d.paid}</span></div>
             </motion.div>
             {step === 1 && <motion.p className="out" {...pop(1.3)}>{d.reply}<small>16:06</small></motion.p>}
+            {d.more.map(([n, x, m]) => <motion.div layout className="ord mini" key={n}><div className="l1"><b>{n}</b><b>{m}</b></div><p>{x}</p><small>{d.st[2]}, {d.paid.toLowerCase()}</small></motion.div>)}
+            <div className="tabs">{d.tabs.map((x, i) => <span key={x} className={i ? "" : "on"}><svg viewBox="0 0 24 24">{[<path key="a" d="M6 3h9l3 3v15H6zM9 10h6M9 14h6" />, <path key="b" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0" />, <path key="c" d="M5 20v-7M12 20V5M19 20v-10" />][i]}</svg>{x}</span>)}</div>
           </motion.div>
         )}
       </AnimatePresence>
+      <i className="bar" />
+    </div>
+    <img src={`${import.meta.env.BASE_URL}scenes/iphone-orange.svg`} alt="" width="483" height="986" />
     </div>
   );
 }
