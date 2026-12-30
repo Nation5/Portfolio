@@ -23,7 +23,7 @@ export default function Evening({ t, h, contact }) {
       </div>
       <motion.p className="word" aria-hidden="true" style={still ? {} : { y }}>Nation5</motion.p>
       <img className="grass" src={`${B}scenes/herbe.webp`} alt="" loading="lazy" />
-      <p className="wrap legal">© {new Date().getFullYear()} Nation5. {h.rights} {h.credits}</p>
+      <p className="wrap legal">© {new Date().getFullYear()} Nation5. {h.rights}</p>
     </footer>
   );
 }

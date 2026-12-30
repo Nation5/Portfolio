@@ -91,7 +91,6 @@ export default function Day({ t, h }) {
         </div>
         <motion.figure className="demo" initial={{ opacity: 0, y: 80 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}>
           <div className="scene"><Screen step={step} d={h.demo} h={h} locale={t.locale} /></div>
-          <figcaption>{h.demo.note}</figcaption>
         </motion.figure>
       </div>
     </section>

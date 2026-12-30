@@ -27,13 +27,13 @@ export const home = {
       { h: "17:40", t: "Il tient vos comptes", d: "Livrée, payée : le total de la journée se met à jour tout seul." },
     ],
     demo: {
-      note: "Exemple avec des données fictives", contact: "Grâce N.", online: "en ligne", today: "Aujourd'hui", write: "Message", shop: "Votre boutique en ligne", tabs: ["Commandes", "Clients", "Bilan"], more: [["Jonas B.", "Montre Tango + bracelet", "95 000 FC"], ["Mireille K.", "2 pagnes wax, 1 sac", "85 000 FC"]],
+      contact: "Grâce N.", online: "en ligne", today: "Aujourd'hui", write: "Message", shop: "Votre boutique en ligne", tabs: ["Commandes", "Clients", "Bilan"], more: [["Jonas B.", "Montre Tango + bracelet", "95 000 FC"], ["Mireille K.", "2 pagnes wax, 1 sac", "85 000 FC"]],
       msg: "Bonjour, je prends le parfum Nzela 50 ml. Vous livrez au quartier Golf ?",
       reply: "Bonjour Grâce, votre commande est bien notée : parfum Nzela 50 ml. Total : 45 000 FC. Livraison au quartier Golf, nous vous appelons avant de passer.",
       app: "Carnet de commandes", item: "Parfum Nzela 50 ml", meta: "Mobile money, livraison à Golf", amount: "45 000 FC",
       st: ["Nouvelle", "Préparée", "Livrée"], paid: "Payée", total: "encaissé aujourd'hui", before: 180000, after: 225000, unit: "FC",
     },
-    stepsNav: "Étapes", rackAlt: "Baies réseau ouvertes, câbles orange et bleus et voyants verts allumés", credits: "Photo des baies réseau : Taylor Vick (Unsplash).",
+    stepsNav: "Étapes", rackAlt: "Baies réseau ouvertes, câbles orange et bleus et voyants verts allumés",
     stepsTitle: ["Du premier message", "à la mise en ligne."],
     steps: [
       { t: "Vous m'écrivez", d: "Vous me dites ce que vous vendez et ce qui vous fait perdre du temps. Pas besoin de vocabulaire technique.", v: ["Bonjour, je vends des pagnes.", "Mes clientes me demandent des photos toute la journée.", "Compris. On met votre catalogue en ligne."] },
@@ -102,13 +102,13 @@ export const home = {
       { h: "17:40", t: "It keeps your accounts", d: "Delivered, paid: the day's total updates by itself." },
     ],
     demo: {
-      note: "Example with made-up data", contact: "Grâce N.", online: "online", today: "Today", write: "Message", shop: "Your online shop", tabs: ["Orders", "Customers", "Summary"], more: [["Jonas B.", "Tango watch + bracelet", "95,000 FC"], ["Mireille K.", "2 wax fabrics, 1 bag", "85,000 FC"]],
+      contact: "Grâce N.", online: "online", today: "Today", write: "Message", shop: "Your online shop", tabs: ["Orders", "Customers", "Summary"], more: [["Jonas B.", "Tango watch + bracelet", "95,000 FC"], ["Mireille K.", "2 wax fabrics, 1 bag", "85,000 FC"]],
       msg: "Hello, I'll take the Nzela perfume, 50 ml. Do you deliver to the Golf area?",
       reply: "Hello Grâce, your order is confirmed: Nzela perfume 50 ml. Total: 45,000 FC. Delivery to the Golf area, we will call before we come.",
       app: "Order book", item: "Nzela perfume 50 ml", meta: "Mobile money, delivery to the Golf area", amount: "45,000 FC",
       st: ["New", "Prepared", "Delivered"], paid: "Paid", total: "collected today", before: 180000, after: 225000, unit: "FC",
     },
-    stepsNav: "Steps", rackAlt: "Open network racks with orange and blue cables and lit green lights", credits: "Network rack photo: Taylor Vick (Unsplash).",
+    stepsNav: "Steps", rackAlt: "Open network racks with orange and blue cables and lit green lights",
     stepsTitle: ["From the first message", "to going live."],
     steps: [
       { t: "You write to me", d: "Tell me what you sell and what wastes your time. No technical words needed.", v: ["Hello, I sell fabrics.", "My customers ask me for photos all day long.", "Got it. Let's put your catalogue online."] },

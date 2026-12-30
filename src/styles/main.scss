@@ -76,7 +76,7 @@ h1 { font-size: clamp(2.3rem, 5.2vw, 5rem); line-height: 1.02; max-width: 13ch; 
   .tx { position: relative; b { display: block; font-size: 1.3rem; font-weight: 600; letter-spacing: -.015em; } span { display: block; margin-top: 4px; max-width: 48ch; } }
   .time { position: absolute; left: 24px; right: 24px; bottom: 0; height: 3px; background: var(--or); transform-origin: 0 50%; } }
 .pp { width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .12); cursor: pointer; display: grid; place-items: center; svg { width: 18px; fill: currentColor; } }
-.demo { figcaption { color: #b3ccd4; font-size: .9rem; margin-top: 14px; text-align: center; } }
+
 .scene { border-radius: 32px; background: url("../scenes/soir.webp") 50% 70% / cover; padding: 30px 0 34px; overflow: hidden; display: flex; justify-content: center; }
 // iPhone 17 Pro Max : cadre SVG aux cotes réelles, écran de 302 x 654 px en dessous
 .iph { position: relative; width: 330px; height: 674px; flex: none; filter: drop-shadow(0 34px 34px rgba(20, 8, 2, .5)); > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; } }
