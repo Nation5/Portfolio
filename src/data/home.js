@@ -76,7 +76,7 @@ export const home = {
     compose: (need, biz, when) => `Bonjour Nation5, j'ai vu votre site. ${need === 3 ? "Je ne sais pas encore ce qu'il me faut et j'aimerais votre avis" : `Je voudrais ${["un site vitrine", "une boutique en ligne", "une application"][need]}`}${biz ? ` pour mon activité : ${biz}` : ""}. ${["J'aimerais commencer dès que possible.", "Je voudrais le lancer dans un à trois mois.", "Pour l'instant, je me renseigne."][when]}`,
     send: "Ouvrir dans WhatsApp",
     endTitle: ["La boutique ferme.", "On prend cinq minutes pour en parler ?"],
-    phone: "Téléphone et WhatsApp", mail: "E-mail", where: "Zone", links: "Liens", rights: "Tous droits réservés.",
+    phone: "Téléphone et WhatsApp", mail: "E-mail", where: "Zone", links: "Liens", rights: "Tous droits réservés.", made: "Fait avec", love: "amour",
   },
   en: {
     nav: [["Work", "projects"], ["Rates", "services"], ["About", "about"], ["Contact", "contact"]],
@@ -151,6 +151,6 @@ export const home = {
     compose: (need, biz, when) => `Hello Nation5, I saw your website. ${need === 3 ? "I don't know yet what I need and would like your advice" : `I would like ${["a business website", "an online shop", "an app"][need]}`}${biz ? ` for my business: ${biz}` : ""}. ${["I'd like to start as soon as possible.", "I'd like to launch in one to three months.", "I'm just gathering information for now."][when]}`,
     send: "Open in WhatsApp",
     endTitle: ["The shop is closing.", "Shall we take five minutes to talk?"],
-    phone: "Phone and WhatsApp", mail: "Email", where: "Area", links: "Links", rights: "All rights reserved.",
+    phone: "Phone and WhatsApp", mail: "Email", where: "Area", links: "Links", rights: "All rights reserved.", made: "Made with", love: "love",
   },
 };

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, animate, motion, useInView, useReducedMotion } from "motion/react";
-import Words from "./Words";
+import Words, { Phrase } from "./Words";
 const T = 5600;
 
 export function Count({ from = 0, to, locale, unit = "", dur = 1.2 }) {
@@ -78,13 +78,13 @@ export default function Day({ t, h }) {
           <Words lines={h.dayTitle} />
           <ol className="acts3">
             {h.day.map((s, i) => (
-              <li key={s.h}>
+              <motion.li key={s.h} initial={{ opacity: 0, x: -44 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.7, delay: i * 0.14, ease: [0.16, 1, 0.3, 1] }}>
                 <button aria-pressed={step === i} onClick={() => { setStep(i); setPlay(false); }}>
                   {step === i && <motion.span layoutId="sel" className="sel" transition={{ type: "spring", stiffness: 320, damping: 32 }} />}
-                  <span className="tx"><b>{s.t}</b><span>{s.d}</span></span>
+                  <span className="tx"><Phrase as="b" key={`t${step === i}`} text={s.t} on={step === i} /><Phrase as="span" key={`d${step === i}`} text={s.d} on={step === i} delay={0.2} /></span>
                   {step === i && run && <motion.i key={step} className="time" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: T / 1000, ease: "linear" }} />}
                 </button>
-              </li>
+              </motion.li>
             ))}
           </ol>
           {!still && <button className="pp" onClick={() => setPlay(!play)} aria-label={play ? h.pause : h.play}><svg viewBox="0 0 20 20" aria-hidden="true">{play ? <path d="M5 4h3.5v12H5zM11.5 4H15v12h-3.5z" /> : <path d="M6 3.5v13l10-6.5z" />}</svg></button>}
