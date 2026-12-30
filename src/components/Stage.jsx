@@ -1,7 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { animate, motion, useMotionValue, useReducedMotion, useScroll, useTransform } from "motion/react";
 import Words from "./Words";
-import { WaButton } from "./ui";
 const B = import.meta.env.BASE_URL;
 const clamp = (v) => Math.min(1, Math.max(0, v));
 const ease = (v) => v * v * (3 - 2 * v);
@@ -21,16 +20,16 @@ function Card({ w, i, geo, y, rise, still }) {
   const rotate = useTransform(p, (v) => (g ? g.r * (1 - v) : 0));
   const cap = useTransform(p, [0.75, 1], [0, 1]);
   return (
-    <li>
+    <li className={w.id === "carte" ? "wide" : undefined}>
       <motion.div className="card" style={{ x, y: ty, scale, rotate }}>
-        <div className="shot"><img src={w.img} alt={w.name} width="1680" height="1120" /></div>
+        <div className="shot"><img src={w.img} alt={w.name} width={w.id === "carte" ? 2456 : 1680} height={w.id === "carte" ? 1200 : 1120} /></div>
         <motion.div className="cap" style={{ opacity: cap }}><h3>{w.name}</h3><p>{w.text}</p></motion.div>
       </motion.div>
     </li>
   );
 }
 
-export default function Stage({ t, h, contact }) {
+export default function Stage({ h }) {
   const stage = useRef(null), hero = useRef(null), grid = useRef(null);
   const [geo, setGeo] = useState(null);
   const still = useReducedMotion();
@@ -42,7 +41,7 @@ export default function Stage({ t, h, contact }) {
       const S = stage.current.getBoundingClientRect(), H = hero.current.offsetHeight, W = S.width;
       const phone = W < 760, slots = phone ? PHONE : WIDE, cw = phone ? W * 0.46 : W * 0.158;
       
-      const cards = [...grid.current.children].map((li, i) => {
+      const cards = [...grid.current.children].slice(0, WIDE.length).map((li, i) => {
         const r = li.getBoundingClientRect(), sh = r.width * (933 / 1400), [cx, cy, rot] = slots[i], ch = cw * (933 / 1400);
         return { dx: cx * W - (r.left - S.left + r.width / 2), dy: H + ch * (cy - 0.12) - (r.top - S.top + sh / 2), s: cw / r.width, r: rot, h: ch };
       });
@@ -68,9 +67,6 @@ export default function Stage({ t, h, contact }) {
         <motion.div className="wrap hero-text" style={still ? {} : { opacity: op, filter: blur, y: up }}>
           <Words as="h1" lines={h.title} now delay={0.1} />
           <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.75, duration: 0.7 }}>{h.lead}</motion.p>
-          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 0.7 }}>
-            <WaButton contact={contact} text={t.whatsappHello} newTab={t.newTab} className="btn gold">{h.write}</WaButton>
-          </motion.div>
         </motion.div>
       </section>
 

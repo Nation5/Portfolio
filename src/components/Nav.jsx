@@ -6,13 +6,12 @@ import { Logo } from "./ui";
 export default function Nav({ t, h, lang, onLang }) {
   const { scrollY, scrollYProgress } = useScroll();
   const [mini, setMini] = useState(false);
-  const [open, setOpen] = useState(false);
   const [here, setHere] = useState("top");
 
   useMotionValueEvent(scrollY, "change", (y) => {
     const d = y - (scrollY.getPrevious() ?? 0);
     if (y < 120) setMini(false);
-    else if (d > 2) { setMini(true); setOpen(false); }
+    else if (d > 2) { setMini(true); }
     else if (d < -12) setMini(false);
   });
 
@@ -22,18 +21,12 @@ export default function Nav({ t, h, lang, onLang }) {
     return () => obs.disconnect();
   }, []);
 
-  useEffect(() => {
-    const key = (e) => e.key === "Escape" && setOpen(false);
-    document.addEventListener("keydown", key);
-    return () => document.removeEventListener("keydown", key);
-  }, []);
-
-  const label = h.nav.find(([, id]) => id === here)?.[0] ?? ({ day: h.demoNav, steps: h.stepsNav }[here] ?? h.start);
+  const label = h.nav.find(([, id]) => id === here)?.[0] ?? h.places[here] ?? h.start;
   const spring = { type: "spring", stiffness: 380, damping: 36 };
 
   return (
     <header className="nav">
-      <motion.div layout transition={spring} className={`pill${mini ? " mini" : ""}${open ? " open" : ""}`} style={{ borderRadius: 22 }}>
+      <motion.div layout transition={spring} className={`pill${mini ? " mini" : ""}`} style={{ borderRadius: 22 }}>
         <motion.div layout="position" transition={spring} className="pill-row">
           <a className="brand" href="#top" aria-label="Nation5"><Logo />{!mini && <span>Nation5</span>}</a>
           {mini ? (
@@ -49,17 +42,9 @@ export default function Nav({ t, h, lang, onLang }) {
               <div className="langs" role="group" aria-label={t.langLabel}>
                 {["fr", "en"].map((l) => <button key={l} lang={l} aria-pressed={lang === l} aria-label={t.langNames[l]} onClick={() => onLang(l)}>{l.toUpperCase()}</button>)}
               </div>
-              <button className="burger" aria-expanded={open} aria-label={open ? h.close : h.menu} onClick={() => setOpen(!open)}><i /><i /></button>
             </>
           )}
         </motion.div>
-        <AnimatePresence>
-          {open && !mini && (
-            <motion.nav className="drop" aria-label="Navigation" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-              {h.nav.map(([l, id]) => <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{l}</a>)}
-            </motion.nav>
-          )}
-        </AnimatePresence>
       </motion.div>
     </header>
   );

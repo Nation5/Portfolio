@@ -45,7 +45,6 @@ export default function Chat({ t, h, contact }) {
         <div className="ask-l">
           <Words lines={h.chatTitle} />
           <p className="lead">{h.chatLead}</p>
-          <div className="me3"><p><b>Nation5</b></p></div>
         </div>
         <motion.div className="box" initial={{ opacity: 0, y: 60 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}>
           <div className="log" ref={box} role="log" aria-live="polite" tabIndex={0} aria-label={h.chatTitle.join(" ")} data-lenis-prevent>

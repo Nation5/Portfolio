@@ -4,13 +4,14 @@ const work = (rows) => rows.map(([id, name, text]) => ({ id, name, text, img: im
 
 export const home = {
   fr: {
-    nav: [["Réalisations", "projects"], ["Tarifs", "services"], ["À propos", "about"], ["Contact", "contact"]],
-    start: "Accueil", demoNav: "Au quotidien", write: "Écrire sur WhatsApp", menu: "Ouvrir le menu", close: "Fermer le menu", pause: "Mettre l'animation en pause", play: "Relancer l'animation",
+    nav: [["Réalisations", "projects"], ["Tarifs", "services"]],
+    places: { day: "Au quotidien", steps: "Étapes", about: "À propos", contact: "Contact" },
+    start: "Accueil", write: "Écrire sur WhatsApp", menu: "Ouvrir le menu", close: "Fermer le menu", pause: "Mettre l'animation en pause", play: "Relancer l'animation",
     title: ["Vos clients sont sur leur téléphone.", "Votre commerce aussi."],
-    lead: "Je crée des sites, des boutiques en ligne et des applications pour les commerçants et les PME. On vous trouve, on commande, on vous écrit sur WhatsApp.",
+    lead: "Je crée des sites, des boutiques en ligne et des applications pour les commerçants et les PME. On vous trouve, on vous contacte, on commande.",
     trades: ["Boutiques", "Pharmacies", "Ateliers de couture", "Restaurants", "Dépôts", "Salons de coiffure", "Quincailleries", "Pâtisseries", "Cabinets"],
     workTitle: ["Les dernières", "réalisations"],
-    workNote: "Interfaces réelles, remplies avec des données d'exemple.",
+    workNote: "Interfaces réelles, remplies avec des données d'exemple. La carte s'appuie sur des données publiques.",
     work: work([
       ["cmd", "Carnet de commandes", "Chaque commande WhatsApp notée, suivie et confirmée."],
       ["stock", "Suivi de stock", "Prévient avant la rupture et prépare la commande au fournisseur."],
@@ -18,6 +19,7 @@ export const home = {
       ["facture", "Factures et impayés", "Devis, factures et relances courtoises en un geste."],
       ["caisse", "Cahier de caisse", "Ce qui entre, ce qui sort, et une caisse qui tombe juste."],
       ["vitrine", "Vitrine WhatsApp", "Un lien, un QR code et un mini-catalogue à partager."],
+      ["carte", "Carte de la zone de santé de Nia\u2011Nia", "Carte administrative au format A3 : 11 aires de santé, routes, centres de santé et superficies. Réalisée avec QGIS."],
     ]),
     creed: "Un bon outil marche sur un téléphone ordinaire, se comprend sans formation et vous fait gagner du temps dès le premier jour.",
     dayTitle: ["Ce que votre site fait", "pendant que vous servez."],
@@ -33,7 +35,7 @@ export const home = {
       app: "Carnet de commandes", item: "Parfum Nzela 50 ml", meta: "Mobile money, livraison à Golf", amount: "45 000 FC",
       st: ["Nouvelle", "Préparée", "Livrée"], paid: "Payée", total: "encaissé aujourd'hui", before: 180000, after: 225000, unit: "FC",
     },
-    stepsNav: "Étapes", rackAlt: "Baies réseau ouvertes, câbles orange et bleus et voyants verts allumés",
+    rackAlt: "Baies réseau ouvertes, câbles orange et bleus et voyants verts allumés",
     stepsTitle: ["Du premier message", "à la mise en ligne."],
     steps: [
       { t: "Vous m'écrivez", d: "Vous me dites ce que vous vendez et ce qui vous fait perdre du temps. Pas besoin de vocabulaire technique.", v: ["Bonjour, je vends des pagnes.", "Mes clientes me demandent des photos toute la journée.", "Compris. On met votre catalogue en ligne."] },
@@ -79,13 +81,14 @@ export const home = {
     phone: "Téléphone et WhatsApp", mail: "E-mail", where: "Zone", links: "Liens", rights: "Tous droits réservés.", made: "Fait avec", love: "amour",
   },
   en: {
-    nav: [["Work", "projects"], ["Rates", "services"], ["About", "about"], ["Contact", "contact"]],
-    start: "Home", demoNav: "Day to day", write: "Message on WhatsApp", menu: "Open menu", close: "Close menu", pause: "Pause the animation", play: "Play the animation",
+    nav: [["Work", "projects"], ["Rates", "services"]],
+    places: { day: "Day to day", steps: "Steps", about: "About", contact: "Contact" },
+    start: "Home", write: "Message on WhatsApp", menu: "Open menu", close: "Close menu", pause: "Pause the animation", play: "Play the animation",
     title: ["Your customers are on their phones.", "Your shop should be too."],
-    lead: "I build websites, online shops and apps for shopkeepers and small businesses. People find you, order, and message you on WhatsApp.",
+    lead: "I build websites, online shops and apps for shopkeepers and small businesses. People find you, reach you and order.",
     trades: ["Shops", "Pharmacies", "Tailors", "Restaurants", "Warehouses", "Hair salons", "Hardware stores", "Bakeries", "Practices"],
     workTitle: ["The latest", "projects"],
-    workNote: "Real interfaces filled with sample data, shown here in French.",
+    workNote: "Real interfaces filled with sample data, shown here in French. The map uses public data.",
     work: work([
       ["cmd", "Order book", "Every WhatsApp order logged, tracked and confirmed."],
       ["stock", "Stock tracker", "Warns you before you run out and prepares the supplier order."],
@@ -93,6 +96,7 @@ export const home = {
       ["facture", "Invoices", "Quotes, invoices and polite reminders in one tap."],
       ["caisse", "Cash book", "What comes in, what goes out, and a till that adds up."],
       ["vitrine", "WhatsApp showcase", "One link, one QR code and a small catalogue to share."],
+      ["carte", "Map of the Nia-Nia health zone", "A3 administrative map: 11 health areas, roads, health centres and surface areas. Made with QGIS."],
     ]),
     creed: "A good tool works on an ordinary phone, makes sense without training and saves you time from the very first day.",
     dayTitle: ["What your site does", "while you serve."],
@@ -108,7 +112,7 @@ export const home = {
       app: "Order book", item: "Nzela perfume 50 ml", meta: "Mobile money, delivery to the Golf area", amount: "45,000 FC",
       st: ["New", "Prepared", "Delivered"], paid: "Paid", total: "collected today", before: 180000, after: 225000, unit: "FC",
     },
-    stepsNav: "Steps", rackAlt: "Open network racks with orange and blue cables and lit green lights",
+    rackAlt: "Open network racks with orange and blue cables and lit green lights",
     stepsTitle: ["From the first message", "to going live."],
     steps: [
       { t: "You write to me", d: "Tell me what you sell and what wastes your time. No technical words needed.", v: ["Hello, I sell fabrics.", "My customers ask me for photos all day long.", "Got it. Let's put your catalogue online."] },
