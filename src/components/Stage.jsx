@@ -1,7 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { animate, motion, useMotionValue, useReducedMotion, useScroll, useTransform } from "motion/react";
 import Words from "./Words";
-import { WaButton } from "./ui";
 const B = import.meta.env.BASE_URL;
 const clamp = (v) => Math.min(1, Math.max(0, v));
 const ease = (v) => v * v * (3 - 2 * v);
@@ -30,7 +29,7 @@ function Card({ w, i, geo, y, rise, still }) {
   );
 }
 
-export default function Stage({ h, t, contact }) {
+export default function Stage({ h }) {
   const stage = useRef(null), hero = useRef(null), grid = useRef(null);
   const [geo, setGeo] = useState(null);
   const still = useReducedMotion();
@@ -68,10 +67,6 @@ export default function Stage({ h, t, contact }) {
         <motion.div className="wrap hero-text" style={still ? {} : { opacity: op, filter: blur, y: up }}>
           <Words as="h1" lines={h.title} now delay={0.1} />
           <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.75, duration: 0.7 }}>{h.lead}</motion.p>
-          <motion.div className="hero-acts" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.95, duration: 0.7 }}>
-            <WaButton className="btn gold" contact={contact} text={h.hello} newTab={t.newTab}>{h.write}</WaButton>
-            <a className="btn see" href="#projects">{h.see}</a>
-          </motion.div>
         </motion.div>
       </section>
 
