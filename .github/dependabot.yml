@@ -1,0 +1,20 @@
+# Propositions de mise à jour automatiques (une par semaine, le lundi)
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Africa/Lubumbashi
+    open-pull-requests-limit: 5
+    groups:
+      # Les petites mises à jour (correctifs, nouveautés compatibles) arrivent ensemble
+      petites-mises-a-jour:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Africa/Lubumbashi

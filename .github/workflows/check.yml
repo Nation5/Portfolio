@@ -1,0 +1,25 @@
+# Vérifie chaque proposition de changement avant qu'elle parte en ligne
+name: Vérification
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - name: Failles de sécurité connues (bibliothèques du site)
+        run: npm audit --omit=dev --audit-level=high
